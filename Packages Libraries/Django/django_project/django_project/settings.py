@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages', # messaging framework
     'django.contrib.staticfiles', # framework for serving static files
     'rest_framework',
+    'rest_framework.authtoken',
     'blog',
     'store',
     'drf_fundamentals',

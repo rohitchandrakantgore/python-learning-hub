@@ -1,4 +1,6 @@
+from django.contrib.auth import get_user_model
 from rest_framework.test import APITestCase
+from rest_framework.authtoken.models import Token
 
 from .models import Book
 
@@ -6,6 +8,17 @@ from .models import Book
 class BookApiTests(APITestCase):
     collection_url = '/drf-fundamentals/books/'
     class_based_collection_url = '/drf-fundamentals/books/class-based/'
+    generic_collection_url = '/drf-fundamentals/books/generic/'
+    token_url = '/drf-fundamentals/auth/token/'
+
+    def authenticate_user(self):
+        user = get_user_model().objects.create_user(
+            username='learner',
+            password='test-password',
+        )
+        token = Token.objects.create(user=user)
+        self.client.credentials(HTTP_AUTHORIZATION=f'Token {token.key}')
+        return user
 
     def create_book(self, **overrides):
         values = {
@@ -88,6 +101,8 @@ class BookApiTests(APITestCase):
         self.assertEqual(response.status_code, 405)
 
     def test_class_based_views_support_book_crud(self):
+        self.authenticate_user()
+
         response = self.client.post(
             self.class_based_collection_url,
             {
@@ -130,6 +145,8 @@ class BookApiTests(APITestCase):
         self.assertFalse(Book.objects.filter(pk=book_id).exists())
 
     def test_class_based_views_return_validation_errors_and_404(self):
+        self.authenticate_user()
+
         response = self.client.post(
             self.class_based_collection_url,
             {'author': 'A. Learner'},
@@ -140,3 +157,91 @@ class BookApiTests(APITestCase):
 
         response = self.client.get(f'{self.class_based_collection_url}999/')
         self.assertEqual(response.status_code, 404)
+
+    def test_generic_views_support_book_crud(self):
+        self.authenticate_user()
+
+        response = self.client.post(
+            self.generic_collection_url,
+            {
+                'title': 'Generic views',
+                'author': 'A. Learner',
+                'description': 'A generic view example.',
+            },
+            format='json',
+        )
+        self.assertEqual(response.status_code, 201)
+        book_id = response.data['id']
+        detail_url = f'{self.generic_collection_url}{book_id}/'
+
+        response = self.client.get(self.generic_collection_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+
+        response = self.client.get(detail_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['id'], book_id)
+
+        response = self.client.put(
+            detail_url,
+            {
+                'title': 'Replaced with generic view',
+                'author': 'A. Learner',
+                'description': 'Replaced description.',
+            },
+            format='json',
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['title'], 'Replaced with generic view')
+
+        response = self.client.patch(
+            detail_url,
+            {'title': 'Updated with generic view'},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['title'], 'Updated with generic view')
+        self.assertEqual(response.data['author'], 'A. Learner')
+
+        response = self.client.delete(detail_url)
+        self.assertEqual(response.status_code, 204)
+        self.assertFalse(Book.objects.filter(pk=book_id).exists())
+
+    def test_generic_views_return_validation_errors_and_404(self):
+        self.authenticate_user()
+
+        response = self.client.post(
+            self.generic_collection_url,
+            {'author': 'A. Learner'},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('title', response.data)
+
+        response = self.client.get(f'{self.generic_collection_url}999/')
+        self.assertEqual(response.status_code, 404)
+
+    def test_class_based_and_generic_views_require_authentication(self):
+        response = self.client.get(self.collection_url)
+        self.assertEqual(response.status_code, 200)
+
+        response = self.client.get(self.class_based_collection_url)
+        self.assertEqual(response.status_code, 401)
+
+        response = self.client.get(self.generic_collection_url)
+        self.assertEqual(response.status_code, 401)
+
+    def test_token_endpoint_issues_token_for_valid_credentials(self):
+        user = get_user_model().objects.create_user(
+            username='learner',
+            password='test-password',
+        )
+
+        response = self.client.post(
+            self.token_url,
+            {'username': 'learner', 'password': 'test-password'},
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['token'], Token.objects.get(user=user).key)

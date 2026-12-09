@@ -277,14 +277,43 @@ Missing or invalid fields return serializer errors with HTTP `400`; a missing bo
 
 #### Class-based `APIView` alternative
 
-The same CRUD operations are also available through DRF's `APIView` classes. These routes are separate so you can compare them with the function-based views above:
+The same CRUD operations are also available through DRF's `APIView` classes. These routes are separate so you can compare them with the function-based views above. Class-based routes require token authentication; the function-based routes remain public for comparison.
 
 | Method | Path | Use |
 | --- | --- | --- |
+| `POST` | `/drf-fundamentals/auth/token/` | Exchange a username and password for an API token. |
 | `GET`, `POST` | `/drf-fundamentals/books/class-based/` | List or create books. |
 | `GET`, `PUT`, `PATCH`, `DELETE` | `/drf-fundamentals/books/class-based/<id>/` | Retrieve, update, or delete one book. |
 
-`APIView` maps HTTP methods to class methods such as `get()`, `post()`, and `delete()`. Both styles use the same serializer and return the same response formats. This app can continue to grow through DRF fundamentals; advanced patterns can be built later in a separate app.
+`APIView` maps HTTP methods to class methods such as `get()`, `post()`, and `delete()`. The views use `TokenAuthentication` to identify a user and `IsAuthenticated` to restrict access.
+
+#### Generic views and mixins
+
+The generic-view routes demonstrate the next level of reuse. They use DRF's `ListCreateAPIView` and `RetrieveUpdateDestroyAPIView` to provide the same CRUD behavior with less handwritten request handling:
+
+| Method | Path | Use |
+| --- | --- | --- |
+| `GET`, `POST` | `/drf-fundamentals/books/generic/` | List or create books. |
+| `GET`, `PUT`, `PATCH`, `DELETE` | `/drf-fundamentals/books/generic/<id>/` | Retrieve, update, or delete one book. |
+
+These generic views combine reusable mixins for listing, creating, retrieving, updating, and deleting. They use the same serializer and token permissions as the `APIView` examples, so compare their shorter definitions in `drf_fundamentals/views.py` with the explicit methods above.
+
+To try it locally:
+
+1. Apply migrations with `python manage.py migrate` so DRF's token table is created.
+2. Create a user with `python manage.py createsuperuser`.
+3. Send that user's credentials to `POST /drf-fundamentals/auth/token/`:
+
+	```json
+	{
+		"username": "your-username",
+		"password": "your-password"
+	}
+	```
+
+4. Send the returned token with requests to the class-based book routes using the header `Authorization: Token <your-token>`.
+
+DRF's built-in tokens do not expire automatically. Keep tokens secret, use HTTPS outside local development, and delete or rotate tokens when access should be revoked. This app can continue to grow through DRF fundamentals; advanced patterns can be built later in a separate app.
 
 ### Admin interface
 
