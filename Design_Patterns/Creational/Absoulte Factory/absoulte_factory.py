@@ -1,4 +1,7 @@
 
+from abc import ABC, abstractmethod
+
+
 class Dog:
 
     def speak(self):
@@ -7,40 +10,46 @@ class Dog:
     def __str__(self):
         return "Dog"
 
-class DogFactory:
-    """Concrete Factory"""
+class PetFactory(ABC):
+    """Contract for factories that create related pet products."""
+
+    @abstractmethod
+    def get_pet(self):
+        """Create a pet product."""
+
+    @abstractmethod
+    def get_food(self):
+        """Create food that belongs with the pet product."""
+
+
+class DogFactory(PetFactory):
+    """Concrete factory for the dog-and-dog-food product family."""
 
     def get_pet(self):
-        """return dog object"""
+        """Return a dog."""
         return Dog()
 
     def get_food(self):
-        """returns dog food"""
+        """Return food for a dog."""
         return "Dog Food!"
 
-class PetStore:
-    """Pet Store houses our abstract Factory"""
 
-    def __init__(self, pet_factory=None):
-        """pet_factory is abstract factory"""
+class PetStore:
+    """Uses a factory without depending on its concrete product classes."""
+
+    def __init__(self, pet_factory):
         self._pet_factory = pet_factory
 
-
     def show_pet(self):
-        """Utility Method to display all the details"""
+        """Display the pet and the related food created by the factory."""
         pet = self._pet_factory.get_pet()
         pet_food = self._pet_factory.get_food()
         print("our pet is {}!".format(pet))
         print("Our pet says hello by {}".format(pet.speak()))
         print("its food is {}".format(pet_food))
 
-# Create a Concrete Factory
+
+# The client selects a concrete factory; the store uses only its interface.
 factory = DogFactory()
-
-# Create Pet Store housing our abstract factory
-
 shop = PetStore(factory)
-
-# invokde utitlity method to show details
-
 shop.show_pet()
