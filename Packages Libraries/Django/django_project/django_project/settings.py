@@ -37,8 +37,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions', # session framework
     'django.contrib.messages', # messaging framework
     'django.contrib.staticfiles', # framework for serving static files
+    'rest_framework',
     'blog',
     'store',
+    'drf_fundamentals',
 ]
 
 MIDDLEWARE = [

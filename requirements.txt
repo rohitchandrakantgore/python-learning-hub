@@ -10,6 +10,7 @@ comm==0.2.3
 debugpy==1.8.21
 distlib==0.3.8
 Django==6.1.1
+djangorestframework==3.18.3
 executing==2.2.1
 fastapi==0.141.1
 filelock==3.13.4

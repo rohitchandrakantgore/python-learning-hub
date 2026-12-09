@@ -21,4 +21,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('blog/', include('blog.urls'), name='blog'),
     path('store/', include('store.urls'), name='store'),
+    path('drf-fundamentals/', include('drf_fundamentals.urls')),
 ]

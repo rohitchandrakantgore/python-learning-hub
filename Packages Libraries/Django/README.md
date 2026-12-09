@@ -33,6 +33,15 @@ django/
 	|   |-- tests.py
 	|   |-- urls.py
 	|   `-- views.py
+	|-- drf_fundamentals/
+	|   |-- migrations/
+	|   |   `-- 0001_initial.py
+	|   |-- admin.py
+	|   |-- models.py
+	|   |-- serializers.py
+	|   |-- tests.py
+	|   |-- urls.py
+	|   `-- views.py
 	|-- django_project/
 	|   |-- asgi.py
 	|   |-- settings.py
@@ -60,6 +69,7 @@ django/
 | `blog/views.py` | Contains function-based request handlers. Each function handles one API operation and returns an HTTP response. |
 | `store/views.py` | Contains class-based views. Each class handles one product operation; methods such as `get()`, `post()`, `put()`, and `delete()` handle HTTP methods. |
 | `blog/serializers.py`, `store/serializers.py` | Convert model instances to dictionaries that `JsonResponse` can return as JSON. These are small custom serializers, not Django REST Framework serializers. |
+| `drf_fundamentals/` | A separate Django REST Framework learning app. It introduces a model-backed serializer, function-based API views, validation, and CRUD HTTP methods without changing the existing Django-native examples. |
 | `blog/urls.py`, `store/urls.py` | Map app URL paths to views. Class-based views are connected with `.as_view()`. |
 | `blog/admin.py` | Registers `Post` so it can be managed through Django's built-in admin site. |
 | `blog/migrations/` | Stores versioned database schema changes. `0001_initial.py` creates the `Post` table. |
@@ -171,7 +181,7 @@ cd django\django_project
 Activate the Python environment you use for this repository. If Django is not installed in it, install Django:
 
 ```powershell
-python -m pip install Django
+python -m pip install Django djangorestframework
 ```
 
 Check the setup, apply the database migrations, and start the local development server:
@@ -230,6 +240,42 @@ Create and update requests send JSON with all product fields:
 ```
 
 The API response includes the product ID, fields, and timestamps. Store API write requests also require a valid CSRF token.
+
+### Django REST Framework fundamentals
+
+The `drf_fundamentals` app is the first DRF learning step, separate from the Django-native `blog` and `store` examples. It uses a `Book` model and `ModelSerializer` to introduce serializer-driven validation and JSON conversion, DRF's `Request`/`Response`, HTTP status codes, and function-based views with `@api_view`.
+
+Create and apply its database migration from the directory containing `manage.py`:
+
+```powershell
+python manage.py makemigrations drf_fundamentals
+python manage.py migrate
+```
+
+The API is mounted at `/drf-fundamentals/`:
+
+| Method | Path | Use |
+| --- | --- | --- |
+| `GET` | `/drf-fundamentals/books/` | List books. |
+| `POST` | `/drf-fundamentals/books/` | Validate and create a book. |
+| `GET` | `/drf-fundamentals/books/<id>/` | Retrieve one book. |
+| `PUT` | `/drf-fundamentals/books/<id>/` | Replace all editable book fields. |
+| `PATCH` | `/drf-fundamentals/books/<id>/` | Update only the supplied fields. |
+| `DELETE` | `/drf-fundamentals/books/<id>/` | Delete a book. |
+
+Create a book by sending JSON:
+
+```json
+{
+	"title": "Django for Beginners",
+	"author": "A. Learner",
+	"description": "A first DRF practice book."
+}
+```
+
+Missing or invalid fields return serializer errors with HTTP `400`; a missing book returns `404`, a successful create returns `201`, and a successful delete returns `204`. The API can also be opened in a browser to explore DRF's browsable API. Run `python manage.py test drf_fundamentals` to exercise the CRUD flow and validation.
+
+This app deliberately starts with function-based views so each request and response step is explicit. It is the home for the DRF basics; advanced patterns can be built later in a separate app.
 
 ### Admin interface
 
