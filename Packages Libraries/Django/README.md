@@ -275,7 +275,16 @@ Create a book by sending JSON:
 
 Missing or invalid fields return serializer errors with HTTP `400`; a missing book returns `404`, a successful create returns `201`, and a successful delete returns `204`. The API can also be opened in a browser to explore DRF's browsable API. Run `python manage.py test drf_fundamentals` to exercise the CRUD flow and validation.
 
-This app deliberately starts with function-based views so each request and response step is explicit. It is the home for the DRF basics; advanced patterns can be built later in a separate app.
+#### Class-based `APIView` alternative
+
+The same CRUD operations are also available through DRF's `APIView` classes. These routes are separate so you can compare them with the function-based views above:
+
+| Method | Path | Use |
+| --- | --- | --- |
+| `GET`, `POST` | `/drf-fundamentals/books/class-based/` | List or create books. |
+| `GET`, `PUT`, `PATCH`, `DELETE` | `/drf-fundamentals/books/class-based/<id>/` | Retrieve, update, or delete one book. |
+
+`APIView` maps HTTP methods to class methods such as `get()`, `post()`, and `delete()`. Both styles use the same serializer and return the same response formats. This app can continue to grow through DRF fundamentals; advanced patterns can be built later in a separate app.
 
 ### Admin interface
 

@@ -5,6 +5,7 @@ from .models import Book
 
 class BookApiTests(APITestCase):
     collection_url = '/drf-fundamentals/books/'
+    class_based_collection_url = '/drf-fundamentals/books/class-based/'
 
     def create_book(self, **overrides):
         values = {
@@ -85,3 +86,57 @@ class BookApiTests(APITestCase):
     def test_unsupported_method_returns_405(self):
         response = self.client.delete(self.collection_url)
         self.assertEqual(response.status_code, 405)
+
+    def test_class_based_views_support_book_crud(self):
+        response = self.client.post(
+            self.class_based_collection_url,
+            {
+                'title': 'Class-based DRF',
+                'author': 'A. Learner',
+                'description': 'An APIView example.',
+            },
+            format='json',
+        )
+        self.assertEqual(response.status_code, 201)
+        book_id = response.data['id']
+        detail_url = f'{self.class_based_collection_url}{book_id}/'
+
+        response = self.client.get(self.class_based_collection_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+
+        response = self.client.put(
+            detail_url,
+            {
+                'title': 'Updated with APIView',
+                'author': 'A. Learner',
+                'description': 'Replaced description.',
+            },
+            format='json',
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['title'], 'Updated with APIView')
+
+        response = self.client.patch(
+            detail_url,
+            {'title': 'Patched with APIView'},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['author'], 'A. Learner')
+
+        response = self.client.delete(detail_url)
+        self.assertEqual(response.status_code, 204)
+        self.assertFalse(Book.objects.filter(pk=book_id).exists())
+
+    def test_class_based_views_return_validation_errors_and_404(self):
+        response = self.client.post(
+            self.class_based_collection_url,
+            {'author': 'A. Learner'},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('title', response.data)
+
+        response = self.client.get(f'{self.class_based_collection_url}999/')
+        self.assertEqual(response.status_code, 404)
