@@ -1,0 +1,19 @@
+[tool.pyright]
+include = [
+    "concurrency",
+    "design_patterns",
+    "libraries_and_frameworks",
+]
+exclude = [
+    "**/.venv",
+    "**/__pycache__",
+]
+pythonVersion = "3.14"
+
+[tool.black]
+line-length = 88
+target-version = ["py314"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"

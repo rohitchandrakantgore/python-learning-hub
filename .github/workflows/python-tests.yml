@@ -1,0 +1,49 @@
+name: Python tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+
+      - name: Compile Python files
+        run: python -m compileall -q .
+
+      - name: Validate notebooks
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for notebook in Path(".").rglob("*.ipynb"):
+              if notebook.stat().st_size == 0:
+                  raise SystemExit(f"Empty notebook: {notebook}")
+              json.loads(notebook.read_text())
+          print("All notebooks contain valid JSON.")
+          PY
+
+      - name: Test Flask
+        working-directory: libraries_and_frameworks/flask
+        run: python -m unittest -v
+
+      - name: Check Django
+        working-directory: libraries_and_frameworks/django/demo_project
+        run: python manage.py check
+
+      - name: Test Django
+        working-directory: libraries_and_frameworks/django/demo_project
+        run: python manage.py test
