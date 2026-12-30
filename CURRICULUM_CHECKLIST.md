@@ -13,6 +13,10 @@ Status labels:
 
 - [x] Python installation and virtual environments
 - [x] Keywords, operators, and control flow
+- [x] Variables and assignment
+- [x] Object identity and equality
+- [x] Mutability and aliasing
+- [x] Shallow and deep copying
 - [x] Python script execution and bytecode
 - [x] Numbers, booleans, strings, lists, tuples, sets, and dictionaries
 - [x] Truthiness and membership
