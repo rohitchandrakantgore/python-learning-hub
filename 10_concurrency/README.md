@@ -39,8 +39,8 @@ and compatibility considerations.
 Run the examples from the repository root:
 
 ```bash
-python3 concurrency/multithreading.py
-python3 concurrency/multiprocessing_examples.py
+python3 10_concurrency/multithreading.py
+python3 10_concurrency/multiprocessing_examples.py
 ```
 
 - [`multithreading.py`](multithreading.py) demonstrates starting and joining a

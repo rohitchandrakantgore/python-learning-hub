@@ -178,7 +178,7 @@ For an individual model instance, `save()` writes its current field values, and 
 Run commands from the directory containing `manage.py`:
 
 ```powershell
-cd "libraries_and_frameworks/django/demo_project"
+cd "15_web_development_and_apis/django/demo_project"
 ```
 
 Activate the Python environment you use for this repository. If Django is not installed in it, install Django:

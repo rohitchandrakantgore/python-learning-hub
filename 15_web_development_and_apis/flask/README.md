@@ -30,7 +30,7 @@ From the repository root, install the pinned project dependencies if needed, the
 
 ```powershell
 python -m pip install -r requirements.txt
-Set-Location "libraries_and_frameworks/flask"
+Set-Location "15_web_development_and_apis/flask"
 python main.py
 ```
 
@@ -94,7 +94,7 @@ The API opens a session for each request and closes it when the request handler 
 From the repository root:
 
 ```powershell
-python -m unittest discover -s "libraries_and_frameworks/flask" -p "test_*.py" -v
+python -m unittest discover -s "15_web_development_and_apis/flask" -p "test_*.py" -v
 ```
 
 The tests create a temporary SQLite database and dispose of its engine when finished. The normal app database is left untouched.

@@ -1,8 +1,23 @@
 [tool.pyright]
 include = [
-    "concurrency",
-    "design_patterns",
-    "libraries_and_frameworks",
+    "01_fundamentals",
+    "02_functions",
+    "03_object_oriented_python",
+    "04_exceptions",
+    "05_modules_and_packages",
+    "06_files_and_data",
+    "07_data_structures_and_algorithms",
+    "08_intermediate_python",
+    "09_standard_library",
+    "10_concurrency",
+    "11_testing_and_quality",
+    "12_debugging_and_performance",
+    "13_packaging_and_engineering",
+    "14_databases",
+    "15_web_development_and_apis",
+    "16_data_libraries",
+    "17_security_and_operations",
+    "18_design_patterns",
 ]
 exclude = [
     "**/.venv",

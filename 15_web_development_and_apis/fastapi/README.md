@@ -150,7 +150,7 @@ development server from this folder:
 
 ```bash
 python -m pip install -r requirements.txt
-cd "libraries_and_frameworks/fastapi"
+cd "15_web_development_and_apis/fastapi"
 python -m uvicorn main:app --reload
 ```
 

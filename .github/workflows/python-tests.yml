@@ -37,13 +37,16 @@ jobs:
           PY
 
       - name: Test Flask
-        working-directory: libraries_and_frameworks/flask
+        working-directory: 15_web_development_and_apis/flask
         run: python -m unittest -v
 
+      - name: Test Python examples
+        run: python -m unittest discover -s 11_testing_and_quality -p "test_*.py" -v
+
       - name: Check Django
-        working-directory: libraries_and_frameworks/django/demo_project
+        working-directory: 15_web_development_and_apis/django/demo_project
         run: python manage.py check
 
       - name: Test Django
-        working-directory: libraries_and_frameworks/django/demo_project
+        working-directory: 15_web_development_and_apis/django/demo_project
         run: python manage.py test
