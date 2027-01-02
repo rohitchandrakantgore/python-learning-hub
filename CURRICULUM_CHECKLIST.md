@@ -145,6 +145,9 @@ Status labels:
 - [ ] CPU-bound, I/O-bound, and parallel workload selection
 - [ ] `InterpreterPoolExecutor`
 - [ ] Distributed queues and task systems
+- [ ] Celery task queues and worker lifecycle
+- [ ] RabbitMQ brokers, exchanges, queues, and acknowledgements
+- [ ] Reliable task processing: retries, idempotency, and dead-letter handling
 
 ## 11. Testing and quality
 
@@ -209,6 +212,8 @@ Status labels:
 - [ ] Rate limiting
 - [ ] Caching
 - [ ] Background tasks
+- [ ] Celery integration with a web application
+- [ ] RabbitMQ as a message broker for background jobs
 - [ ] OpenAPI design
 - [ ] WebSockets
 
@@ -220,8 +225,8 @@ Status labels:
 - [x] Pandas practice examples
 - [x] Pydantic fundamentals
 - [ ] NumPy vectorization
+- [ ] Matplotlib charts and visualization
 - [ ] Data cleaning workflows
-- [ ] Matplotlib or visualization
 - [ ] Data validation pipelines
 
 ## 17. Security and operations
@@ -235,6 +240,9 @@ Status labels:
 - [ ] Safe serialization
 - [ ] Docker basics
 - [ ] Application deployment
+- [ ] AWS SDK for Python (`boto3`) fundamentals
+- [ ] AWS credentials, IAM permissions, and safe configuration
+- [ ] Common AWS service integrations (S3, SQS)
 - [ ] Observability and metrics
 
 ## 18. Design patterns
@@ -252,13 +260,13 @@ Status labels:
 
 ## Highest-priority additions
 
-1. `collections` and `itertools`
-2. Advanced iterators and generator patterns
-3. SQLite and database fundamentals
+1. SQLAlchemy and relational database fundamentals
+2. Pytest fixtures, mocking, and integration testing
+3. Background jobs with Celery and RabbitMQ
 4. HTTP requests and API client handling
-5. Pytest fixtures, mocking, and coverage
-6. Profiling and benchmarking
-7. Packaging and publishing
-8. Descriptors, metaclasses, and abstract base classes
-9. Data structures and algorithms
-10. Docker and deployment basics
+5. Docker and deployment basics
+6. AWS SDK for Python (`boto3`) with S3 and SQS
+7. NumPy vectorization and practical data workflows
+8. Matplotlib visualization
+9. `collections`, `itertools`, and advanced iterator patterns
+10. Profiling, benchmarking, packaging, and publishing

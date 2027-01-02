@@ -21,9 +21,9 @@ through web frameworks, data libraries, concurrency, and object-oriented design.
 | 12 | [12_debugging_and_performance](12_debugging_and_performance/) | Logging, debugging, profiling, benchmarking, and memory |
 | 13 | [13_packaging_and_engineering](13_packaging_and_engineering/) | CLI tools, dependencies, packaging, automation, and releases |
 | 14 | [14_databases](14_databases/) | SQL, SQLite, transactions, ORMs, and migrations |
-| 15 | [15_web_development_and_apis](15_web_development_and_apis/) | Django, Flask, FastAPI, and REST API concepts |
-| 16 | [16_data_libraries](16_data_libraries/) | Pandas, Pydantic, NumPy, and data workflows |
-| 17 | [17_security_and_operations](17_security_and_operations/) | Security, configuration, deployment, Docker, and observability |
+| 15 | [15_web_development_and_apis](15_web_development_and_apis/) | Django, Flask, FastAPI, REST APIs, and background jobs with Celery and RabbitMQ |
+| 16 | [16_data_libraries](16_data_libraries/) | Pandas, NumPy, Matplotlib, Pydantic, and data workflows |
+| 17 | [17_security_and_operations](17_security_and_operations/) | Security, configuration, deployment, Docker, observability, and AWS integrations with Boto3 |
 | 18 | [18_design_patterns](18_design_patterns/) | Creational and later structural and behavioral patterns |
 
 For a detailed topic-by-topic status, see [CURRICULUM_CHECKLIST.md](CURRICULUM_CHECKLIST.md).
